@@ -5,11 +5,25 @@ import Hero from "../../components/Hero/Hero";
 import MovieRow from "../../components/MovieRow/MovieRow";
 import Footer from "../../components/Footer/Footer";
 import MovieSkeleton from "../../components/MovieSkeleton/MovieSkeleton";
-import { useMovies } from "../../hooks/useMovies";
+import { useSelector, useDispatch } from 'react-redux';
+import { useEffect } from 'react';
+import { fetchMovies } from '../../store/redux/moviesSlice';
 
 const Home = () => {
-  
-  const { loading, error, getMoviesByCategory } = useMovies();
+  const dispatch = useDispatch();
+
+  // Mengambil data dari Redux store menggunakan useSelector
+  const { movies, loading, error } = useSelector((state) => state.movies);
+
+  // Dispatch fetchMovies saat komponen pertama kali dimuat
+  useEffect(() => {
+    dispatch(fetchMovies());
+  }, [dispatch]);
+
+  // Helper function untuk filter movies berdasarkan kategori
+  const getMoviesByCategory = (category) => {
+    return movies.filter(movie => movie.category === category);
+  };
 
   if (loading) {
     return (

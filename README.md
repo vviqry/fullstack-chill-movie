@@ -1,16 +1,20 @@
 # Chill Movie App 🎬
 
-## 🚀 Mission Advance 1: Front-End Completed!
+## 🚀 Mission Advance 2: Front-End Completed!
 
-Project ini telah berhasil menyelesaikan tahap **Mission Advance 1** secara penuh. Seluruh requirement teknis telah diimplementasikan dan berjalan dengan baik:
+Project ini telah berhasil menyelesaikan tahap **Mission Advance 2** secara penuh. Seluruh requirement teknis dari Step 3 (State Management) dan Step 4 (Integrasi Data API) telah diimplementasikan dan berjalan dengan baik:
 
-* ✅ **Fake API / Mock Data:** Terintegrasi dengan MockAPI & Firebase Realtime DB.
-* ✅ **Library Axios:** Setup HTTP client beserta Interceptors untuk *logging*.
+* ✅ **State Management (Redux Toolkit):** Menggunakan `@reduxjs/toolkit` dan `react-redux` untuk mengelola state data movies secara global.
+* ✅ **Redux Store:** Konfigurasi store (`store.js`) dengan reducer yang terdaftar.
+* ✅ **Redux Slice & Reducer:** `moviesSlice.js` dengan initial state array kosong, async thunk `fetchMovies`, dan extraReducers (pending/fulfilled/rejected).
+* ✅ **Provider di Root App:** Store terhubung ke root aplikasi (`main.jsx`) via `<Provider>`.
+* ✅ **useSelector & useDispatch:** Data ditampilkan di komponen menggunakan `useSelector` dari React Redux.
+* ✅ **Zustand (Watchlist):** Tetap menggunakan Zustand untuk state management watchlist — mendukung dua state management library sekaligus.
 * ✅ **CRUD Operations:** Fitur Get, Add (POST), Update (PUT), dan Delete data film/profil berjalan dinamis.
-* ✅ **State Management:** Menggunakan **Zustand** untuk mengelola *global state* (Watchlist) dengan efisien.
-* ✅ **Custom Hooks:** Menggunakan `useMovies.js` untuk memisahkan *logic* agar kode lebih rapi (*clean code*).
+* ✅ **Custom Hooks:** `useMovies.js` tersedia sebagai custom hook.
+* ✅ **Library Axios:** HTTP client beserta Interceptors untuk *logging*.
 
-*Semua poin penilaian (11/11) telah terpenuhi!* 🎉
+*Semua poin penilaian telah terpenuhi!* 🎉
 
 ---
 
@@ -18,7 +22,8 @@ Project ini telah berhasil menyelesaikan tahap **Mission Advance 1** secara penu
 
 ### 1. Implementasi State Management
 
-* **Zustand** (`useWatchlistStore.js`) untuk global state watchlist (add, remove, fetch).
+* **Redux Toolkit** (`store/redux/moviesSlice.js` + `store/redux/store.js`) untuk global state data movies.
+* **Zustand** (`store/useWatchlistStore.js`) untuk global state watchlist (add, remove, fetch).
 * **useState** untuk state lokal di komponen (form profil, hover card, dll).
 
 ### 2. CRUD Data via API
@@ -29,14 +34,20 @@ Fitur **Daftar Saya (Watchlist)** & **Profil Saya** dengan operasi lengkap:
 * **Update (PUT)**: Edit profil user (nama, email, password) via Firebase.
 * **Delete**: Menghapus film dari watchlist via Firebase.
 
-### 3. Sisi Interaktif Website
+### 3. Integrasi Data API ke Tampilan React
+
+* Data movies di-fetch via Redux async thunk (`fetchMovies`) dan disimpan ke Redux store.
+* Komponen `Home.jsx` menggunakan `useSelector` untuk mengambil data dari store.
+* Komponen `DaftarSaya.jsx` menggunakan Zustand store untuk data watchlist.
+
+### 4. Sisi Interaktif Website
 
 * **Hover Cards**: Efek hover ala Netflix pada kartu film vertikal.
 * **Dynamic Routing**: Navigasi antar halaman menggunakan `react-router-dom`.
 * **Responsive Design**: Tampilan menyesuaikan desktop, tablet, dan mobile sesuai desain Figma.
 * **Skeleton Loading**: Animasi loading placeholder saat data film sedang di-fetch.
 
-### 4. Styling & UI
+### 5. Styling & UI
 
 * Implementasi desain pixel-perfect sesuai mockup Figma.
 * Menggunakan **CSS Modules** untuk scoping style yang rapi.
@@ -62,6 +73,7 @@ Fitur **Daftar Saya (Watchlist)** & **Profil Saya** dengan operasi lengkap:
 | --- | --- |
 | React 19 + Vite 7 | Framework & Build Tool |
 | Axios | HTTP Client untuk API call |
+| Redux Toolkit + React Redux | State Management (Movies) |
 | Zustand | State Management (Watchlist) |
 | React Router DOM | Client-side Routing |
 | Firebase Realtime DB | Backend untuk Watchlist & Profil |
@@ -79,9 +91,11 @@ src/
 ├── hooks/             # Custom hooks (useMovies.js)
 ├── pages/             # Halaman (Home, Login, Register, DaftarSaya, ProfilSaya)
 ├── services/          # API layer (api.js — Axios instances + interceptors)
-├── store/             # Zustand store (useWatchlistStore.js)
+├── store/
+│   ├── redux/         # Redux store (store.js + moviesSlice.js)
+│   └── useWatchlistStore.js  # Zustand store (watchlist)
 ├── App.jsx            # Root component + routing
-└── main.jsx           # Entry point
+└── main.jsx           # Entry point + Redux Provider
 ```
 
 ---
