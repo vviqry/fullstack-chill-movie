@@ -1,0 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@400&display=swap');
+
+.chill-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.chill-logo__icon {
+  height: auto;
+}
+
+.chill-logo__text {
+  font-family: 'Londrina Solid', cursive;
+  font-weight: 400;
+  color: #ffffff;
+  letter-spacing: 0;
+}
+
+.chill-logo--small .chill-logo__icon {
+  width: 24px;
+}
+.chill-logo--small .chill-logo__text {
+  font-size: 24px;
+}
+
+.chill-logo--medium .chill-logo__icon {
+  width: 44px;
+}
+.chill-logo--medium .chill-logo__text {
+  font-size: 50px;
+  line-height: 1.1;
+}
+
+.chill-logo--large .chill-logo__icon {
+  width: 64px;
+}
+.chill-logo--large .chill-logo__text {
+  font-size: 72px;
+}
+
+@media (max-width: 768px) {
+  .chill-logo--small .chill-logo__text {
+    display: none;
+  }
+}
