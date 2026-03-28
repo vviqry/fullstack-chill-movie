@@ -1,0 +1,13 @@
+# Global Gitignore
+node_modules/
+.env
+.env.*
+.DS_Store
+dist/
+build/
+*.log
+DOKUMENTASI.md
+
+# Package manager lock files (optional, but good to keep in each subfolder)
+# package-lock.json
+# yarn.lock
