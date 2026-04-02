@@ -7,7 +7,7 @@ const HoverCard = ({
   onMouseLeave,
   isWatchlistRow = false
 }) => {
-  const { addToWatchlist, removeFromWatchlist, isInWatchlist } = useWatchlistStore();
+  const { watchlist, addToWatchlist, removeFromWatchlist } = useWatchlistStore();
 
   const getHorizontalImage = (imagePath) => {
     if (imagePath && imagePath.includes('/V_')) {
@@ -18,9 +18,10 @@ const HoverCard = ({
 
   const horizontalImage = getHorizontalImage(movie.image);
   
-  const inWatchlist = isInWatchlist(movie.id);
+  const inWatchlist = watchlist.some(m => m && m.id === movie.id);
 
   const handleWatchlistClick = (e) => {
+    e.preventDefault();
     e.stopPropagation();
     if (inWatchlist || isWatchlistRow) {
       removeFromWatchlist(movie.id);

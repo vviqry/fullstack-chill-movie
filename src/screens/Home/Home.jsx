@@ -8,9 +8,11 @@ import MovieSkeleton from "../../components/MovieSkeleton/MovieSkeleton";
 import { useSelector, useDispatch } from 'react-redux';
 import { useEffect } from 'react';
 import { fetchMovies } from '../../store/redux/moviesSlice';
+import useWatchlistStore from '../../store/useWatchlistStore';
 
 const Home = () => {
   const dispatch = useDispatch();
+  const { fetchWatchlist } = useWatchlistStore();
 
   // Mengambil data dari Redux store menggunakan useSelector
   const { movies, loading, error } = useSelector((state) => state.movies);
@@ -18,7 +20,8 @@ const Home = () => {
   // Dispatch fetchMovies saat komponen pertama kali dimuat
   useEffect(() => {
     dispatch(fetchMovies());
-  }, [dispatch]);
+    fetchWatchlist();
+  }, [dispatch, fetchWatchlist]);
 
   // Helper function untuk filter movies berdasarkan kategori
   const getMoviesByCategory = (category) => {
