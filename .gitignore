@@ -9,8 +9,6 @@
 !.yarn/plugins
 !.yarn/releases
 !.yarn/versions
-/_legacy_frontend
-/_legacy_backend
 # testing
 /coverage
 

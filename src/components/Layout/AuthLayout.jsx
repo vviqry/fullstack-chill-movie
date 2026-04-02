@@ -4,7 +4,7 @@ import ChillLogo from '../ChillLogo/ChillLogo';
 
 const AuthLayout = ({ children, title, subtitle, backgroundImage }) => {
   return (
-    <div className="auth-container">
+    <main className="auth-container">
       <div 
         className="auth-background" 
         style={{ backgroundImage: `url(${backgroundImage})` }}
@@ -16,12 +16,11 @@ const AuthLayout = ({ children, title, subtitle, backgroundImage }) => {
           <h2 className="auth-title">{title}</h2>
           <p className="auth-subtitle">{subtitle}</p>
         </div>
-        
         <div className="auth-content">
           {children}
         </div>
       </div>
-    </div>
+    </main>
   );
 };
 
