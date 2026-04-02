@@ -1,33 +1,36 @@
-# Fullstack Movie App (Monorepo)
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
 
-Repositori ini menggabungkan Frontend (`chill-movie-4`) dan Backend (`tugas-adv-be`) ke dalam satu tempat untuk mempermudah pengembangan dan pembelajaran.
+## Getting Started
 
-## Struktur Project
+First, run the development server:
 
-```text
-/
-├── backend/    - Node.js + Express API
-├── frontend/   - React + Vite Web App
-├── README.md   - Dokumentasi ini
-└── DOKUMENTASI.md - Catatan belajar & log alur pembuatan (Private/Ignored)
+```bash
+npm run dev
+# or
+yarn dev
+# or
+pnpm dev
+# or
+bun dev
 ```
 
-## Cara Menjalankan Project
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-### 1. Persiapan Database (Backend)
-- Masuk ke folder `/backend`.
-- Salalin `.env.example` ke `.env` dan sesuaikan kredensial MySQL lu.
-- Jalankan query di `create_users_table.sql` ke database MySQL lu.
-- `npm install`
-- `npm run dev` (atau `node index.js`) -> Berjalan di `http://localhost:3000`.
+You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
 
-### 2. Persiapan Web App (Frontend)
-- Masuk ke folder `/frontend`.
-- `npm install`
-- `npm run dev` -> Berjalan di `http://localhost:5173`.
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
----
+## Learn More
 
-## Catatan Penting
-Project ini menggunakan **Monorepo** dengan riwayat history yang tetap terjaga dari kedua repo asalnya.
-Gunakan **DOKUMENTASI.md** untuk mempelajari alur pembuatannya dari nol.
+To learn more about Next.js, take a look at the following resources:
+
+- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
+- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+
+You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+
+## Deploy on Vercel
+
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+
+Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
