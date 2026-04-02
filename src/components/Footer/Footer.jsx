@@ -30,7 +30,7 @@ const Footer = () => {
               className={styles.sectionHeader}
               onClick={() => setIsGenreOpen(!isGenreOpen)}
             >
-              <h4 className={styles.sectionTitle}>Genre</h4>
+              <h3 className={styles.sectionTitle}>Genre</h3>
               <span className={`${styles.chevron} ${isGenreOpen ? styles.chevronOpen : ''}`}>
                 ›
               </span>
@@ -49,7 +49,7 @@ const Footer = () => {
               className={styles.sectionHeader}
               onClick={() => setIsBantuanOpen(!isBantuanOpen)}
             >
-              <h4 className={styles.sectionTitle}>Bantuan</h4>
+              <h3 className={styles.sectionTitle}>Bantuan</h3>
               <span className={`${styles.chevron} ${isBantuanOpen ? styles.chevronOpen : ''}`}>
                 ›
               </span>
